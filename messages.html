@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Messages</title>
+<style>
+
+body{
+margin:0;
+font-family:sans-serif;
+display:flex;
+height:100vh;
+background:#0b1220;
+color:white;
+}
+
+/* LEFT PANEL */
+.sidebar{
+width:300px;
+background:#111827;
+padding:15px;
+overflow-y:auto;
+}
+
+.user{
+padding:14px;
+margin-bottom:12px;
+background:#1e293b;
+border-radius:12px;
+cursor:pointer;
+transition:.2s;
+}
+
+.user.active{
+background:#3b82f6;
+}
+
+.user:hover{
+background:#334155;
+}
+
+.preview{
+font-size:12px;
+color:#9ca3af;
+margin-top:4px;
+}
+
+.unread{
+float:right;
+background:red;
+width:10px;
+height:10px;
+border-radius:50%;
+}
+
+/* CHAT AREA */
+.chat{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+.chat-header{
+padding:20px;
+background:#111827;
+border-bottom:1px solid #1f2937;
+font-weight:bold;
+}
+
+.messages{
+flex:1;
+padding:20px;
+overflow-y:auto;
+}
+
+.msg{
+max-width:60%;
+padding:12px 16px;
+margin:10px 0;
+border-radius:18px;
+position:relative;
+}
+
+.me{
+background:#3b82f6;
+margin-left:auto;
+}
+
+.other{
+background:#1e293b;
+}
+
+.time{
+font-size:10px;
+opacity:.6;
+margin-top:4px;
+}
+
+/* INPUT */
+.input-area{
+display:flex;
+padding:15px;
+background:#111827;
+}
+
+input{
+flex:1;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#1e293b;
+color:white;
+outline:none;
+}
+
+button{
+margin-left:10px;
+padding:14px 20px;
+border:none;
+border-radius:12px;
+background:#3b82f6;
+color:white;
+cursor:pointer;
+}
+
+.typing{
+font-size:12px;
+opacity:.7;
+padding-left:20px;
+margin-bottom:6px;
+}
+
+.empty{
+text-align:center;
+opacity:.5;
+margin-top:40px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="sidebar" id="userList"></div>
+
+<div class="chat">
+
+<div class="chat-header" id="chatHeader">
+Select a user
+</div>
+
+<div class="typing" id="typing"></div>
+
+<div class="messages" id="chatBox"></div>
+
+<div class="input-area">
+<input id="msgInput" placeholder="Type message..." oninput="showTyping()" onkeypress="enterSend(event)">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+const currentUser = localStorage.getItem("loggedUser");
+const users = JSON.parse(localStorage.getItem("users")) || [];
+let selectedUser=null;
+
+/* ---------- LOAD USERS ---------- */
+
+function loadUsers(){
+
+const list=document.getElementById("userList");
+list.innerHTML="";
+
+let chats = JSON.parse(localStorage.getItem("messages")) || {};
+
+users.forEach(u=>{
+if(u.username!==currentUser){
+
+let key=[currentUser,u.username].sort().join("|");
+let lastMsg = chats[key]?.slice(-1)[0]?.text || "No messages yet";
+
+let div=document.createElement("div");
+div.className="user";
+div.id="user-"+u.username;
+
+div.innerHTML=`
+<b>${u.username}</b>
+<div class="preview">${lastMsg}</div>
+`;
+
+div.onclick=()=>{
+selectedUser=u.username;
+document.querySelectorAll(".user").forEach(x=>x.classList.remove("active"));
+div.classList.add("active");
+document.getElementById("chatHeader").innerText=u.username;
+loadChat();
+};
+
+list.appendChild(div);
+}
+});
+}
+
+loadUsers();
+
+/* ---------- CHAT KEY ---------- */
+
+function getKey(){
+return [currentUser,selectedUser].sort().join("|");
+}
+
+/* ---------- LOAD CHAT ---------- */
+
+function loadChat(){
+
+const box=document.getElementById("chatBox");
+box.innerHTML="";
+
+let chats=JSON.parse(localStorage.getItem("messages")) || {};
+let msgs=chats[getKey()] || [];
+
+if(msgs.length===0){
+box.innerHTML=`<div class="empty">No messages yet</div>`;
+return;
+}
+
+msgs.forEach(m=>{
+let div=document.createElement("div");
+div.className="msg "+(m.sender===currentUser?"me":"other");
+
+div.innerHTML=`
+${m.text}
+<div class="time">${m.time}</div>
+`;
+
+box.appendChild(div);
+});
+
+box.scrollTop=box.scrollHeight;
+}
+
+/* ---------- SEND ---------- */
+
+function sendMessage(){
+
+let input=document.getElementById("msgInput");
+let text=input.value.trim();
+if(!text||!selectedUser) return;
+
+let chats=JSON.parse(localStorage.getItem("messages")) || {};
+let key=getKey();
+
+if(!chats[key]) chats[key]=[];
+
+chats[key].push({
+sender:currentUser,
+text:text,
+time:new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+});
+
+localStorage.setItem("messages",JSON.stringify(chats));
+
+input.value="";
+document.getElementById("typing").innerText="";
+
+loadChat();
+loadUsers();
+}
+
+/* ---------- ENTER SEND ---------- */
+
+function enterSend(e){
+if(e.key==="Enter") sendMessage();
+}
+
+/* ---------- TYPING ---------- */
+
+let typingTimeout;
+
+function showTyping(){
+if(!selectedUser) return;
+
+document.getElementById("typing").innerText=`You are typing...`;
+
+clearTimeout(typingTimeout);
+typingTimeout=setTimeout(()=>{
+document.getElementById("typing").innerText="";
+},1000);
+}
+
+</script>
+</body>
+</html>

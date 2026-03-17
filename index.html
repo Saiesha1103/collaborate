@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArtistHub</title>
+
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav glass">
+<div class="logo">ArtistHub</div>
+<div class="links">
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<a href="#help">Help</a>
+</div>
+</nav>
+
+<!-- HERO (NO reveal here) -->
+<header class="hero">
+<div class="hero-inner">
+
+<h1 class="title">
+Collaborate. Create. <span>Inspire.</span>
+</h1>
+
+<p class="subtitle">
+The ultimate platform for creatives to connect and build amazing things together.
+</p>
+
+<button class="cta" onclick="openModal('choose')">
+Explore Our Services
+</button>
+
+<div class="cards">
+
+<div class="card glass reveal">
+<h3>Musicians</h3>
+<p>Collaborate on tracks and find bandmates</p>
+</div>
+
+<div class="card glass reveal">
+<h3>Filmmakers</h3>
+<p>Connect with crew and share projects</p>
+</div>
+
+<div class="card glass reveal">
+<h3>Designers</h3>
+<p>Showcase work and team up on designs</p>
+</div>
+
+</div>
+</div>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+
+<h2 class="reveal">About ArtistHub</h2>
+
+<p class="reveal">
+We're redefining collaboration by helping creative minds meet, build and inspire together.
+</p>
+
+<div class="glass box reveal">
+<h3>Our Story</h3>
+<p>
+Founded in 2024, ArtistHub was born from a simple idea: creativity thrives when people collaborate.
+We built a space where artists can discover collaborators, share projects, and grow together.
+</p>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+
+<h2 class="reveal">Get In Touch</h2>
+
+<div class="glass form reveal">
+
+<input placeholder="Your Name">
+<input placeholder="Email">
+<input placeholder="Subject">
+<textarea placeholder="Message"></textarea>
+
+<button class="cta full">Send Message</button>
+
+</div>
+
+</section>
+
+<!-- HELP -->
+<section id="help" class="reveal">
+
+<h2 class="reveal">Help Center</h2>
+
+<div class="grid">
+
+<div class="glass help reveal">Documentation</div>
+<div class="glass help reveal">Video Tutorials</div>
+<div class="glass help reveal">Community Forum</div>
+<div class="glass help reveal">Blog & Tips</div>
+
+</div>
+
+</section>
+
+<!-- MODALS -->
+
+<div class="modal" id="choose">
+<div class="modalBox glass">
+<span class="close" onclick="closeModal()">✕</span>
+<h2>Get Started</h2>
+
+<button onclick="openModal('login')" class="btn blue">Login</button>
+<button onclick="window.location.href='signup.html'" class="btn red">Sign Up</button>
+</div>
+</div>
+
+<div class="modal" id="login">
+<div class="modalBox glass">
+<span class="close" onclick="closeModal()">✕</span>
+<h2>Welcome Back</h2>
+
+<input placeholder="Username">
+<input placeholder="Password" type="password">
+
+<button onclick="window.location.href='login.html'" class="btn blue">
+Login
+</button>
+</div>
+</div>
+
+<div class="modal" id="signup">
+<div class="modalBox glass">
+<span class="close" onclick="closeModal()">✕</span>
+<h2>Create Account</h2>
+
+<input placeholder="Full Name">
+<input placeholder="Email">
+<input placeholder="Phone">
+<input placeholder="Password" type="password">
+
+<button class="btn red">Create Account</button>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
